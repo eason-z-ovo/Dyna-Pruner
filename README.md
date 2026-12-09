@@ -17,7 +17,7 @@ Spatio-temporal prediction supports radar/satellite nowcasting and city-scale tr
 
 ## Method
 
-![Overview of the Dyna-Pruner framework](docs/assets/framework.png)
+![Overview of the Dyna-Pruner framework](assets/framework.png)
 
 *An overview of the Dyna-Pruner framework. The collaborative pruning module dynamically generates a Data Mask and a Model Mask from the input data. These masks guide a sparse model to process data efficiently, and the entire system is optimized end-to-end.*
 
