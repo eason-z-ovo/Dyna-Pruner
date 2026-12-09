@@ -1,0 +1,33 @@
+# Bring-your-own dataset (.npz with key `data` : [T_total, C, H, W] float32)
+model:
+  backbone: simvp
+  hidden: 64
+  gen_hidden: 16
+  data_sparsity: 0.7
+  model_sparsity: 0.7
+
+data:
+  name: npz
+  path: /path/to/your_dataset.npz
+  channels: 1
+  height: 64
+  width: 64
+  in_len: 10
+  n_samples: 0            # ignored for npz
+  val_ratio: 0.15
+  test_ratio: 0.15
+  batch_size: 16
+  normalize: true
+
+train:
+  epochs: 100
+  lr: 0.001
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  lambda_d: 0.001
+  lambda_w: 0.001
+  warmup_epochs: 5
+  early_stop_patience: 15
+  device: auto
+  ckpt_dir: outputs/ckpt
+  exp_name: dyna_npz

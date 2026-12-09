@@ -1,0 +1,33 @@
+model:
+  backbone: simvp
+  hidden: 32
+  gen_hidden: 16
+  data_sparsity: 0.7      # s_d
+  model_sparsity: 0.7     # s_w
+
+data:
+  name: synthetic
+  channels: 1
+  height: 32
+  width: 32
+  in_len: 4
+  n_samples: 400
+  val_ratio: 0.2
+  test_ratio: 0.1
+  batch_size: 8
+  normalize: true
+
+train:
+  epochs: 15
+  lr: 0.001
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  lambda_d: 0.001
+  lambda_w: 0.001
+  warmup_epochs: 2
+  early_stop_patience: 6
+  seed: 0
+  device: auto
+  log_every: 20
+  ckpt_dir: outputs/ckpt
+  exp_name: dyna_synthetic
