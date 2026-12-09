@@ -8,7 +8,8 @@ import torch
 
 from ..pruning import unified_loss
 from ..utils import metrics as M
-from ..utils.logging_utils import (get_logger, save_checkpoint, resolve_device)
+from ..utils.logging_utils import (get_logger, save_checkpoint,
+                                   load_checkpoint, resolve_device)
 
 
 class Trainer:
@@ -111,4 +112,9 @@ class Trainer:
                 if patience >= self.cfg.train.early_stop_patience:
                     self.log.info(f"early stop at epoch {epoch}")
                     break
+        # Leave the model holding the best weights, not the last epoch's, so any
+        # evaluation that follows fit() reports the checkpoint that was saved.
+        if os.path.exists(self.best_path):
+            load_checkpoint(self.best_path, self.model, map_location=self.device)
+            self.log.info(f"restored best weights from {self.best_path}")
         return self.best_path, self.best_val

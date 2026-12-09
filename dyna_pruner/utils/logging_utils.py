@@ -30,6 +30,9 @@ def get_logger(name: str = "dyna", log_file: str | None = None) -> logging.Logge
     if logger.handlers:
         return logger
     logger.setLevel(logging.INFO)
+    # Child loggers such as "dyna.train" get their own handler, so stop records
+    # from also reaching the parent "dyna" handler and printing twice.
+    logger.propagate = False
     fmt = logging.Formatter("[%(asctime)s] %(levelname)s %(message)s", "%H:%M:%S")
     sh = logging.StreamHandler(sys.stdout)
     sh.setFormatter(fmt)
