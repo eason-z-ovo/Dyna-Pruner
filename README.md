@@ -1,6 +1,7 @@
 # Dyna-Pruner
 
 [![Code](https://img.shields.io/badge/Code-Github-blue)](https://github.com/eason-z-ovo/Dyna-Pruner)
+[![Project Page](https://img.shields.io/badge/Project%20Page-Web-brightgreen)](https://eason-z-ovo.github.io/Dyna-Pruner/)
 [![Paper](https://img.shields.io/badge/paper-arxiv-red)](https://arxiv.org/abs/2606.15346)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
@@ -16,7 +17,7 @@ Spatio-temporal prediction supports radar/satellite nowcasting and city-scale tr
 
 ## Method
 
-![Overview of the Dyna-Pruner framework](assets/framework.png)
+![Overview of the Dyna-Pruner framework](docs/assets/framework.png)
 
 *An overview of the Dyna-Pruner framework. The collaborative pruning module dynamically generates a Data Mask and a Model Mask from the input data. These masks guide a sparse model to process data efficiently, and the entire system is optimized end-to-end.*
 
